@@ -42,3 +42,9 @@ for (const [index, address] of list.posts.entries()) {
   console.log("post " + (index + 1) + ": " + address);
 }
 console.log("wrote " + list.posts.length + " post addresses to " + written);
+
+const ids = list.posts.map((address) => address.split("/").pop() as string);
+if (new Set(ids).size !== ids.length) {
+  throw new Error("POSTS.json names the same post twice");
+}
+console.log("ids: " + ids.join(", "));
